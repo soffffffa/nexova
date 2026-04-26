@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexova — AI Product Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0c;
+  --bg2: #111115;
+  --bg3: #18181d;
+  --text: #e8e6e1;
+  --text-dim: #8a8880;
+  --accent: #c9f059;
+  --accent2: #59f0c9;
+  --accent3: #f0596e;
+  --border: rgba(255,255,255,0.06);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.25rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,12,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -40%; left: -20%; right: -20%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,240,89,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-tag .dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  max-width: 900px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease 0.15s both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--text-dim);
+  max-width: 520px;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(30px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.hero-stats {
+  display: flex; gap: 3rem;
+  animation: fadeUp 0.8s ease 0.45s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.hero-stat .label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+}
+
+.scroll-cue {
+  position: absolute; bottom: 2rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  animation: bounce 2.5s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+/* ─── SECTIONS ─── */
+section { padding: 6rem 2rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  font-weight: 300;
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 3.5rem;
+}
+
+/* ─── SERVICES ─── */
+#services { background: var(--bg2); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  transition: border-color 0.4s, transform 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card:hover {
+  border-color: rgba(201,240,89,0.2);
+  transform: translateY(-4px);
+}
+.service-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover::after { opacity: 1; }
+.service-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(201,240,89,0.08);
+}
+.service-card h3 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ─── PROCESS ─── */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 32px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+}
+.step {
+  text-align: center;
+  padding: 0 1rem;
+  position: relative;
+}
+.step-num {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  background: var(--bg);
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.step:hover .step-num {
+  border-color: var(--accent);
+  box-shadow: 0 0 30px rgba(201,240,89,0.1);
+}
+.step h4 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+.step p {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ─── CASE STUDIES ─── */
+#work { background: var(--bg2); }
+.cases { display: flex; flex-direction: column; gap: 2rem; }
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3rem;
+  transition: border-color 0.4s;
+}
+.case:hover { border-color: rgba(201,240,89,0.15); }
+.case-visual {
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.case-visual-inner {
+  width: 100%; height: 100%;
+  border-radius: 12px;
+}
+.cv1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+.cv2 { background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 50%, #5b21b6 100%); }
+.cv3 { background: linear-gradient(135deg, #0a2e1a 0%, #134e2a 50%, #059669 100%); }
+.case-visual .overlay-text {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  color: rgba(255,255,255,0.12);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+.case-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid rgba(201,240,89,0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+.case-content h3 {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+.case-content p {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.case-metrics {
+  display: flex; gap: 2rem;
+}
+.case-metric .val {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+.case-metric .lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+/* ─── PRICING ─── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.price-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  transition: border-color 0.4s, transform 0.4s;
+  position: relative;
+}
+.price-card:hover { transform: translateY(-4px); }
+.price-card.featured {
+  border-color: rgba(201,240,89,0.3);
+  background: linear-gradient(180deg, rgba(201,240,89,0.03) 0%, var(--bg2) 100%);
+}
+.price-card.featured::before {
+  content: 'Most Popular';
+  position: absolute; top: -10px; right: 1.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+}
+.price-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.price-card .price {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  color: var(--accent);
+  line-height: 1;
+  margin: 1rem 0;
+}
+.price-card .price span {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  font-family: var(--sans);
+}
+.price-card .desc {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.price-card ul { list-style: none; }
+.price-card ul li {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.price-card ul li:last-child { border-bottom: none; }
+.price-card ul li::before {
+  content: '✓';
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.price-btn {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  text-decoration: none;
+}
+.price-btn:hover { border-color: var(--accent); color: var(--accent); }
+.price-card.featured .price-btn {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+.price-card.featured .price-btn:hover { opacity: 0.9; }
+
+/* ─── TEAM ─── */
+#team { background: var(--bg2); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.team-member {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  transition: border-color 0.4s;
+}
+.team-member:hover { border-color: rgba(201,240,89,0.15); }
+.team-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  color: var(--bg);
+  font-weight: 400;
+}
+.ta1 { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+.ta2 { background: linear-gradient(135deg, var(--accent2), #5985f0); }
+.ta3 { background: linear-gradient(135deg, #5985f0, #b259f0); }
+.ta4 { background: linear-gradient(135deg, #b259f0, var(--accent3)); }
+.team-member h4 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+.team-member .role {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.team-member .bio {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ─── CONTACT ─── */
+.contact-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-box::before {
+  content: '';
+  position: absolute; top: -50%; left: -50%; right: -50%; bottom: -50%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201,240,89,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.contact-box h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.contact-box p {
+  color: var(--text-dim);
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+  position: relative;
+}
+.contact-cta {
+  display: inline-flex;
+  padding: 1rem 2.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: opacity 0.3s, transform 0.3s;
+  position: relative;
+}
+.contact-cta:hover { opacity: 0.9; transform: translateY(-2px); }
+.contact-details {
+  display: flex; justify-content: center; gap: 3rem;
+  margin-top: 3rem;
+  position: relative;
+}
+.contact-item {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+.contact-item strong {
+  display: block;
+  color: var(--text);
+  font-weight: 400;
+  margin-bottom: 0.15rem;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 2.5rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+footer span { color: var(--accent); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .process-steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .process-steps::before { display: none; }
+  .case { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+  .hero-stats { gap: 1.5rem; }
+  .contact-details { flex-direction: column; gap: 1rem; }
+}
+@media (max-width: 600px) {
+  .process-steps { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  section { padding: 4rem 1.25rem; }
+  .case { padding: 1.5rem; }
+  .contact-box { padding: 2.5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">nexova<span>.</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag"><span class="dot"></span> Now accepting Q3 projects</div>
+  <h1>We build <em>intelligent</em> products</h1>
+  <p class="hero-sub">Nexova is a design & engineering studio specialising in AI-native products, from zero-to-one MVPs to enterprise-scale platforms.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">47</div><div class="label">Products shipped</div></div>
+    <div class="hero-stat"><div class="num">3.2×</div><div class="label">Avg. ROI</div></div>
+    <div class="hero-stat"><div class="num">12</div><div class="label">Countries</div></div>
+    <div class="hero-stat"><div class="num">98%</div><div class="label">Retention</div></div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-tag reveal">What we do</div>
+    <h2 class="section-title reveal">Full-spectrum product studio</h2>
+    <p class="section-sub reveal">From strategic discovery through to launch and growth — we embed with your team and ship products that compound value.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">◈</div>
+        <h3>Product Strategy</h3>
+        <p>Market mapping, competitive intelligence, and opportunity sizing. We identify the wedge that gives your product unfair advantage in crowded markets.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">△</div>
+        <h3>UX & Interface Design</h3>
+        <p>Research-driven design systems, prototyping, and user testing. Every interaction is crafted for clarity, speed, and delight — no decorative fluff.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⬡</div>
+        <h3>AI / ML Engineering</h3>
+        <p>Custom model development, fine-tuning, RAG architectures, and inference infrastructure. We make AI useful, not just impressive.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">◉</div>
+        <h3>Full-Stack Development</h3>
+        <p>Production-grade web and mobile applications built on modern stacks. Clean architecture, automated testing, CI/CD from day one.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⊞</div>
+        <h3>Data & Analytics</h3>
+        <p>Instrumentation, dashboards, and data pipelines that turn raw signals into actionable insight. Know what's working before your competitors do.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">↗</div>
+        <h3>Growth Engineering</h3>
+        <p>Activation loops, onboarding funnels, and retention mechanics built into the product itself. We engineer growth, not just hope for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-tag reveal">How we work</div>
+    <h2 class="section-title reveal">Four phases, zero waste</h2>
+    <p class="section-sub reveal">A proven framework refined over 47 product launches. Each phase has clear deliverables, decision gates, and timelines.</p>
+
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Discover</h4>
+        <p>Stakeholder interviews, market research, user personas. Output: Strategy brief + opportunity map.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Design</h4>
+        <p>Wireframes → high-fidelity prototypes → usability testing. Output: Validated design system.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Build</h4>
+        <p>Agile sprints, weekly demos, continuous deployment. Output: Production-ready MVP.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Scale</h4>
+        <p>Performance optimisation, monitoring, growth experiments. Output: Compounding product-market fit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="container">
+    <div class="section-tag reveal">Selected work</div>
+    <h2 class="section-title reveal">Products that moved the needle</h2>
+    <p class="section-sub reveal">A handful of stories from the last two years. Results speak louder than case study PDFs.</p>
+
+    <div class="cases">
+      <div class="case reveal">
+        <div class="case-visual">
+          <div class="case-visual-inner cv1"></div>
+          <div class="overlay-text">Aethon Finance</div>
+        </div>
+        <div class="case-content">
+          <span class="case-tag">Fintech · AI</span>
+          <h3>AI-powered credit decisioning for SMB lenders</h3>
+          <p>Built a real-time underwriting engine using alternative data signals — bank transactions, invoicing patterns, and industry benchmarks — reducing approval time from 5 days to 90 seconds.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">94%</div><div class="lbl">Faster decisions</div></div>
+            <div class="case-metric"><div class="val">3.1×</div><div class="lbl">Loan volume growth</div></div>
+            <div class="case-metric"><div class="val">↓40%</div><div class="lbl">Default rate</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-content">
+          <span class="case-tag">Healthcare · Platform</span>
+          <h3>Patient engagement platform for telehealth network</h3>
+          <p>Designed and shipped a cross-platform app connecting 200K+ patients with specialists. AI triage, smart scheduling, and asynchronous consultations — all HIPAA-compliant from day one.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">200K</div><div class="lbl">Active patients</div></div>
+            <div class="case-metric"><div class="val">4.8★</div><div class="lbl">App Store rating</div></div>
+            <div class="case-metric"><div class="val">67%</div><div class="lbl">No-show reduction</div></div>
+          </div>
+        </div>
+        <div class="case-visual">
+          <div class="case-visual-inner cv2"></div>
+          <div class="overlay-text">MedBridge</div>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-visual">
+          <div class="case-visual-inner cv3"></div>
+          <div class="overlay-text">TerraSense</div>
+        </div>
+        <div class="case-content">
+          <span class="case-tag">Climate · IoT</span>
+          <h3>Real-time carbon tracking for supply chains</h3>
+          <p>Built an IoT data pipeline ingesting sensor data from 1,400+ logistics nodes. ML models predict emissions per shipment and recommend greener routing alternatives.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">1,400</div><div class="lbl">Active sensors</div></div>
+            <div class="case-metric"><div class="val">↓22%</div><div class="lbl">Emissions reduced</div></div>
+            <div class="case-metric"><div class="val">$4.7M</div><div class="lbl">Carbon credits earned</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-tag reveal">Investment</div>
+    <h2 class="section-title reveal">Transparent pricing, no surprises</h2>
+    <p class="section-sub reveal">Choose the engagement model that fits your stage. All plans include a dedicated project lead and weekly syncs.</p>
+
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <h3>Sprint</h3>
+        <div class="price">€15K <span>/ 4 weeks</span></div>
+        <p class="desc">Perfect for early-stage validation — a focused sprint to design and prototype one core feature.</p>
+        <ul>
+          <li>Product strategy workshop</li>
+          <li>High-fidelity prototype</li>
+          <li>5 user test sessions</li>
+          <li>Technical feasibility brief</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get started</a>
+      </div>
+
+      <div class="price-card featured">
+        <h3>Build</h3>
+        <div class="price">€45K <span>/ 12 weeks</span></div>
+        <p class="desc">End-to-end product build — from validated design to deployed MVP with analytics and CI/CD.</p>
+        <ul>
+          <li>Everything in Sprint</li>
+          <li>Full design system</li>
+          <li>Production-ready MVP</li>
+          <li>AI/ML integration</li>
+          <li>Launch support & monitoring</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get started</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Scale</h3>
+        <div class="price">€18K <span>/ month</span></div>
+        <p class="desc">Embedded team extension for continuous product development, growth experiments, and scaling.</p>
+        <ul>
+          <li>Dedicated squad (2-4 people)</li>
+          <li>Bi-weekly growth sprints</li>
+          <li>Performance engineering</li>
+          <li>Data analytics & A/B testing</li>
+          <li>24/7 on-call support</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-tag reveal">The people</div>
+    <h2 class="section-title reveal">Small team, outsized impact</h2>
+    <p class="section-sub reveal">Senior-only. No juniors learning on your dime. Every person on your project has shipped at scale before.</p>
+
+    <div class="team-grid reveal">
+      <div class="team-member">
+        <div class="team-avatar ta1">A</div>
+        <h4>Anna Kowalski</h4>
+        <div class="role">CEO & Product Lead</div>
+        <p class="bio">Ex-Stripe, ex-Figma. 10 years building B2B products.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar ta2">M</div>
+        <h4>Marcus Chen</h4>
+        <div class="role">CTO</div>
+        <p class="bio">Former ML lead at DeepMind. PhD in NLP from Stanford.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar ta3">L</div>
+        <h4>Lena Müller</h4>
+        <div class="role">Design Director</div>
+        <p class="bio">Ex-Spotify, IDEO. Award-winning product designer.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar ta4">R</div>
+        <h4>Rafael Santos</h4>
+        <div class="role">Head of Engineering</div>
+        <p class="bio">Scaled infra at Vercel. Open-source contributor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div class="section-tag">Let's talk</div>
+      <h2>Ready to build something <em style="font-family:var(--serif);font-style:italic;color:var(--accent);">remarkable</em>?</h2>
+      <p>Book a 30-minute discovery call. We'll discuss your vision, scope the project, and tell you honestly whether we're the right fit.</p>
+      <a href="mailto:hello@nexova.studio" class="contact-cta">Book a call →</a>
+      <div class="contact-details">
+        <div class="contact-item"><strong>Email</strong>hello@nexova.studio</div>
+        <div class="contact-item"><strong>Based in</strong>Amsterdam, NL</div>
+        <div class="contact-item"><strong>Availability</strong>Q3 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Nexova Studio. All rights reserved. Built with intention in Amsterdam <span>●</span></p>
+</footer>
+
+<!-- SCROLL REVEAL JS -->
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Smooth nav scroll
+document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
